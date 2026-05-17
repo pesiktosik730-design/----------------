@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нейро-Гид | Как общаться с ИИ</title>
+    <!-- Подключение стилей -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Подключение шрифта -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header__inner">
+           <div class="logo">
+    <img src="images/bot-avatar.png" alt="Логотип" class="logo-img">
+    Нейро-Гид
+</div>
+            <nav class="nav">
+                <a href="#about">О проекте</a>
+                <a href="#anatomy">Формула</a>
+                <a href="#generator">Генератор</a>
+                <a href="#examples">Примеры</a>
+            </nav>
+        </div>
+    </header>
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero">
+        <!-- Вот эту строчку добавляем: -->
+        <canvas id="neural-canvas"></canvas> 
+        
+        <div class="container" style="position: relative; z-index: 2;">
+            <h1 class="animate-gradient">Хватит получать плохие<br>ответы от нейросетей</h1>
+            <p>Узнай, как правильно писать запросы (промпты), чтобы искусственный интеллект решал твои задачи с первого раза. Практическое руководство.</p>
+            <a href="#generator" class="btn btn--primary">Создать идеальный промпт</a>
+        </div>
+    </section>
+
+    <!-- О ПРОЕКТЕ -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section__title">О проекте</h2>
+            <p class="section__subtitle">Зачем мы создали этот сайт</p>
+            <div class="about__grid">
+                <div class="about__card">
+                    <h3>🎯 Цель</h3>
+                    <p>Научить использовать ИИ как эффективный инструмент для самообразования и работы, а не просто как "шпаргалку".</p>
+                </div>
+                <div class="about__card">
+                    <h3>💡 Проблема</h3>
+                    <p>Большинство людей пишут короткие запросы вроде "напиши доклад". В итоге получают скучный, шаблонный и неточный текст.</p>
+                </div>
+                <div class="about__card">
+                    <h3>🛠 Решение</h3>
+                    <p>Использование структурированных промптов по специальной формуле. Этот сайт поможет вам собрать такой запрос в два клика.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- АНАТОМИЯ ПРОМПТА -->
+    <section id="anatomy" class="section">
+        <div class="container">
+            <h2 class="section__title">Анатомия промпта</h2>
+            <p class="section__subtitle">Идеальный запрос состоит из 4 главных элементов</p>
+            
+            <div class="anatomy__formula">
+                <div class="anatomy__step">
+                    <span class="step-icon">🎭</span>
+                    <h3>1. Роль</h3>
+                    <p>Кем должен быть ИИ? (Учитель, маркетолог)</p>
+                </div>
+                <div class="anatomy__plus">+</div>
+                <div class="anatomy__step">
+                    <span class="step-icon">🎯</span>
+                    <h3>2. Задача</h3>
+                    <p>Что конкретно нужно сделать? (Написать эссе)</p>
+                </div>
+                <div class="anatomy__plus">+</div>
+                <div class="anatomy__step">
+                    <span class="step-icon">📚</span>
+                    <h3>3. Контекст</h3>
+                    <p>Для кого это? Ограничения? (Для 5 класса)</p>
+                </div>
+                <div class="anatomy__plus">+</div>
+                <div class="anatomy__step">
+                    <span class="step-icon">📋</span>
+                    <h3>4. Формат</h3>
+                    <p>В каком виде ответ? (Таблица, список)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ГЕНЕРАТОР -->
+    <section id="generator" class="section">
+        <div class="container">
+            <h2 class="section__title">Конструктор промптов</h2>
+            <p class="section__subtitle">Выберите параметры, и система сама составит правильный запрос.</p>
+
+            <div class="generator__wrapper">
+                <div class="generator__controls">
+                    <div class="control-group">
+                        <label>Роль (Кто отвечает?)</label>
+                        <select id="sel-role">
+                            <option value="Опытный учитель и наставник">Учитель</option>
+                            <option value="Senior программист">Программист</option>
+                            <option value="Креативный копирайтер">Копирайтер</option>
+                            <option value="Научный исследователь">Ученый</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Задача (Что сделать?)</label>
+                        <select id="sel-task">
+                            <option value="объясни мне сложную тему так, чтобы я понял">Объяснить тему</option>
+                            <option value="напиши структуру для школьного реферата">План реферата</option>
+                            <option value="найди ошибки в моем тексте/коде и исправь их">Проверить ошибки</option>
+                            <option value="придумай 5 креативных идей">Генерация идей</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Контекст (Детали)</label>
+                        <select id="sel-context">
+                            <option value="Я ученик 8 класса, не используй сложные термины">Для школьника</option>
+                            <option value="Я студент вуза, используй академический язык">Для студента</option>
+                            <option value="Мне нужно самое главное без воды, максимально кратко">Выжимка (кратко)</option>
+                            <option value="Объясняй на примерах из реальной жизни">С примерами</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Формат (Как выглядит?)</label>
+                        <select id="sel-format">
+                            <option value="структурированного текста с заголовками">Текст с заголовками</option>
+                            <option value="понятной таблицы">Таблица</option>
+                            <option value="маркированного списка">Список (буллиты)</option>
+                            <option value="блока кода с комментариями">Код с комментариями</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="generator__result">
+                    <div class="control-group">
+                        <label>Ваш идеальный промпт:</label>
+                    </div>
+                    <div class="result-box" id="result-text">
+                        <!-- Сюда JS вставит текст -->
+                    </div>
+                    <button id="copy-btn" class="btn btn--primary" style="width: 100%; border-radius: 12px;">📋 Скопировать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРИМЕРЫ (ДО / ПОСЛЕ) -->
+    <section id="examples" class="section">
+        <div class="container">
+            <h2 class="section__title">До / После</h2>
+            <p class="section__subtitle">Как правильный запрос меняет результат</p>
+            
+            <div class="compare-box">
+                <!-- ПЛОХОЙ ВАРИАНТ -->
+                <div class="chat bad">
+                    <div class="chat__header">❌ Как пишут обычно</div>
+                    
+                    <div class="message user">
+                        <img src="images/user-avatar.png" alt="Пользователь" class="avatar">
+                        <div class="msg-text">Напиши реферат про черные дыры.</div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <img src="images/bot-avatar.png" alt="Бот" class="avatar">
+                        <div class="msg-text">
+                            Черная дыра — это область пространства-времени, гравитационное притяжение которой настолько велико... [скучная стена текста из Википедии на 5 страниц, которую никто не будет читать].
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ХОРОШИЙ ВАРИАНТ -->
+                <div class="chat good">
+                    <div class="chat__header">✅ По нашей формуле</div>
+                    
+                    <div class="message user">
+                      <img src="images/user-avatar.png" alt="Пользователь" class="avatar">
+                        <div class="msg-text">
+                            Действуй как увлекательный популяризатор науки. Напиши вступление для доклада про черные дыры. Я ученик 9 класса. Используй понятные аналогии. Выведи ответ в виде 3 главных тезисов с эмодзи.
+                        </div>
+                    </div>
+                    
+                    <div class="message bot">
+                        <img src="images/bot-avatar.png" alt="Бот" class="avatar">
+                        <div class="msg-text">
+                            Привет, юный астроном! Вот 3 факта для мощного начала доклада:
+                            <br><br>
+                            🌌 <b>1. Космический пылесос:</b> Представь себе пылесос с бесконечной мощностью. Черная дыра затягивает всё, даже свет!
+                            <br>⏰ <b>2. Машина времени:</b> Если ты подлетишь к черной дыре, время замедлится.
+                            <br>🍝 <b>3. Спагеттификация:</b> Гравитация там так сильна, что предмет вытягивается в длинную макаронину.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer class="footer">
+        <div class="container">
+            <p>Учебный проект «Нейро-Гид» | Выполнил: ПАНТЕЛЕЕВ СВЯТОСЛАВ ЕВГЕНЬЕВИЧ 10"В"</p>
+        </div>
+    </footer>
+
+    <!-- Подключение скриптов -->
+    <script src="js/script.js"></script>
+</body>
+</html>

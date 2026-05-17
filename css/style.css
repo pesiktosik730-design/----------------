@@ -1,0 +1,364 @@
+/* === БАЗОВЫЕ НАСТРОЙКИ === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --bg-main: #0b0f19;
+    --bg-glass: rgba(255, 255, 255, 0.05);
+    --accent: #8b5cf6;
+    --accent-glow: rgba(139, 92, 246, 0.5);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section { padding: 100px 0; }
+
+.section__title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #a78bfa, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section__subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 60px;
+    font-size: 1.2rem;
+}
+
+/* === АНИМАЦИИ ПРИ СКРОЛЛЕ (ИМЕННО ИЗ-ЗА ЭТОГО ПРОПАДАЛИ БЛОКИ) === */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* === ШАПКА === */
+.header {
+    background: rgba(11, 15, 25, 0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 75px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    /* Следующие 3 строчки ставят картинку и текст в ровный ряд */
+    display: flex;
+    align-items: center; 
+    gap: 12px; /* Расстояние между картинкой и текстом */
+}
+
+/* Настройки для картинки-логотипа в шапке */
+.logo-img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent); /* Фиолетовая обводочка */
+}
+
+.nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    margin-left: 25px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav a:hover { color: var(--accent); }
+
+/* === ГЛАВНЫЙ ЭКРАН === */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(rgba(11, 15, 25, 0.6), rgba(11, 15, 25, 0.9)), url('../images/hero-bg.png') center/cover no-repeat;
+    text-align: center;
+    position: relative; /* Важно для canvas */
+    overflow: hidden; /* Чтобы точки не вылетали за края */
+}
+
+/* Настройки живой нейросети */
+#neural-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Помещаем поверх картинки, но позади текста */
+    opacity: 0.8;
+}
+
+/* Анимированный переливающийся заголовок */
+.animate-gradient {
+    background: linear-gradient(270deg, #a78bfa, #3b82f6, #8b5cf6, #ec4899);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 6s ease infinite;
+    text-shadow: 0 0 30px rgba(139, 92, 246, 0.3); /* Легкое свечение */
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+}
+
+.btn--primary {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.btn--primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px var(--accent-glow);
+    background: #7c3aed;
+}
+
+/* === КАРТОЧКИ (О ПРОЕКТЕ) === */
+.about__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.about__card, .anatomy__step {
+    background: var(--bg-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    padding: 40px 30px;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+.about__card:hover, .anatomy__step:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+}
+
+.about__card h3, .anatomy__step h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+/* === АНАТОМИЯ === */
+.anatomy__formula {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.anatomy__step {
+    width: 22%;
+    text-align: center;
+}
+
+.step-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.anatomy__plus {
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+/* === ГЕНЕРАТОР === */
+.generator__wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    padding: 50px;
+    border-radius: 24px;
+    backdrop-filter: blur(10px);
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.control-group select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+}
+
+.result-box {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 16px;
+    margin: 20px 0;
+    flex-grow: 1;
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: #a78bfa;
+    line-height: 1.6;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background-color: var(--accent);
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* === ЧАТ ДО И ПОСЛЕ (С АВАТАРКАМИ) === */
+.compare-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.chat {
+    background: var(--bg-glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chat__header {
+    padding: 20px;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid var(--border);
+}
+
+.message {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+.user-avatar {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    border: none;
+}
+
+.msg-text {
+    padding-top: 5px;
+    line-height: 1.5;
+}
+
+.user {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    margin-left: 40px;
+    border-bottom-right-radius: 4px;
+}
+
+.bot {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    margin-right: 40px;
+    border-bottom-left-radius: 4px;
+}
+
+/* === ФУТЕР === */
+.footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-muted);
+}
